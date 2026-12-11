@@ -36,6 +36,25 @@ media_folder: "assets/uploads"
 public_folder: "/assets/uploads"
 
 collections:
+  - name: "site_pages"
+    label: "Site Pages"
+    files:
+      - label: "About"
+        name: "about"
+        file: "about.md"
+        fields:
+          - { label: "Layout", name: "layout", widget: "hidden", default: "page" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Permalink", name: "permalink", widget: "string", required: false }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - label: "Home"
+        name: "home"
+        file: "index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Hero text", name: "hero", widget: "text" }
+          - { label: "Body", name: "body", widget: "markdown" }
+
   - name: "posts"
     label: "Blog Posts"
     folder: "_posts"
@@ -45,4 +64,25 @@ collections:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Date", name: "date", widget: "datetime" }
       - { label: "Layout", name: "layout", widget: "hidden", default: "post" }
+    # Categories: pick from a fixed list (keeps them consistent)
+      - label: "Categories"
+        name: "categories"
+        widget: "select"
+        multiple: true
+        min: 1
+        options: ["server", "deploy", "jekyll", "github", "authentification"]
+
+      # Tags: free-form, editors type their own
+      - { label: "Tags", name: "tags", widget: "list", required: false }
+
+      # Optional custom URL
+      - label: "Permalink"
+        name: "permalink"
+        widget: "string"
+        required: false
+        pattern: ['^/.*/$', "Must start and end with /"]
+        hint: "Leave empty to use the default URL"
+
+      - { label: "Excerpt", name: "excerpt", widget: "text", required: false }
       - { label: "Body", name: "body", widget: "markdown" }
+

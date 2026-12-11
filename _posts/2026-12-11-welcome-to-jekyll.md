@@ -1,10 +1,16 @@
 ---
+title: Coder + VS Code extension + Code server (Browser) + Jekyll (setup via
+  CasaOS docker)
+date: 2026-12-11 12:45:41 +0000
 layout: post
-title:  "Coder + VS Code extension + Code server (Browser) + Jekyll (setup via CasaOS docker)"
-date:   2026-12-11 12:45:41 +0000
-tags: [server, deploy, jekyll, coder]
+categories:
+  - server
+tags:
+  - server
+  - deploy
+  - jekyll
+  - coder
 permalink: /coder_vscode_codeserver_jekyll/
-
 ---
 
 ### build local docer coder image that support new node for VS code 
